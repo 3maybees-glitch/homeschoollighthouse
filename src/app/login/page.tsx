@@ -9,6 +9,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Sign in to open saved homeschool resources, premium tools, and The Navigator curriculum chart.",
   path: "/login",
+  noIndex: true,
 });
 
 export default async function LoginPage({

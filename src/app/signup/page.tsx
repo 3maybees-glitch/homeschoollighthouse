@@ -9,6 +9,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Create a free Homeschool Lighthouse account to save resources, submit a listing, and keep your family's homeschool path in one place.",
   path: "/signup",
+  noIndex: true,
 });
 
 export default async function SignupPage({

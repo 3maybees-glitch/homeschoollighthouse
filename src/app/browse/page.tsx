@@ -11,6 +11,8 @@ import { filterListings, filtersToSearchParams, parseFilterState } from "@/lib/d
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { getUserTier } from "@/lib/auth/session";
 
+export const revalidate = 3600;
+
 function browsePath(filters: ReturnType<typeof parseFilterState>) {
   const params = filtersToSearchParams(filters);
   if (filters.page && filters.page > 1) params.set("page", String(filters.page));

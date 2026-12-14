@@ -3,20 +3,20 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ExternalLink, MapPin, Star } from "lucide-react";
-import { getReviewsForListing } from "@/data/seed-reviews";
-import { memoryStore } from "@/lib/store/memory-store";
 import { brand } from "@/lib/brand-vocabulary";
-import { getUserTier } from "@/lib/auth/session";
 import { getListingBySlug } from "@/lib/listings/catalog";
 import { listingTypeOptions } from "@/lib/directory/filter-config";
 import { buildListingJsonLd } from "@/lib/seo/listing-jsonld";
+import { clipListingDocumentTitle, listingMetaDescription } from "@/lib/seo/listing-meta";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { ListingReviewsSection } from "@/components/listing/listing-user-section";
 import { FavoriteButton } from "@/components/community/favorite-button";
-import { ReviewsSection } from "@/components/community/reviews-section";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { formatAgeRange, formatPrice } from "@/lib/utils";
+
+export const revalidate = 3600;
 
 export async function generateMetadata({
   params,
@@ -27,18 +27,14 @@ export async function generateMetadata({
   const listing = getListingBySlug(slug);
   if (!listing) return {};
 
-  const typeLabel =
-    listingTypeOptions.find((option) => option.value === listing.listingType)?.label ??
-    listing.listingType;
-  const summary = listing.shortDescription || listing.description;
-
   return pageMetadata({
-    title: `${listing.title} — ${typeLabel}`,
-    description: summary,
+    title: clipListingDocumentTitle(listing.title),
+    description: listingMetaDescription(listing),
     path: `/listing/${listing.slug}`,
     keywords: [
       listing.title,
-      typeLabel,
+      listingTypeOptions.find((option) => option.value === listing.listingType)?.label ??
+        listing.listingType,
       "homeschool",
       ...listing.philosophies,
       ...listing.subjects,
@@ -56,14 +52,6 @@ export default async function ListingPage({
   const listing = getListingBySlug(slug);
   if (!listing) notFound();
 
-  const tier = await getUserTier();
-  const seedReviews = getReviewsForListing(listing.id, listing.slug);
-  const dynamicReviews = memoryStore.listReviews(listing.id, listing.slug);
-  const reviews = [
-    ...dynamicReviews,
-    ...seedReviews.filter((seed) => !dynamicReviews.some((review) => review.id === seed.id)),
-  ];
-
   const typeLabel =
     listingTypeOptions.find((option) => option.value === listing.listingType)?.label ??
     listing.listingType;
@@ -72,10 +60,12 @@ export default async function ListingPage({
 
   return (
     <div className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      {jsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      ) : null}
 
       <div>
         <Link href="/browse" className="text-sm font-medium text-amber-700 hover:underline">
@@ -110,7 +100,9 @@ export default async function ListingPage({
               <Badge className="bg-amber-500 text-white">Bright Beacon</Badge>
             ) : null}
           </div>
-          <CardTitle className="text-3xl">{listing.title}</CardTitle>
+          <h1 className="font-display text-3xl font-semibold text-[var(--color-navy-deep)]">
+            {listing.title}
+          </h1>
           <p className="text-slate-600">{listing.shortDescription}</p>
           <div className="flex flex-wrap gap-4 text-sm text-slate-600">
             <span className="inline-flex items-center gap-1">
@@ -146,17 +138,12 @@ export default async function ListingPage({
                 Visit Resource <ExternalLink className="h-4 w-4" />
               </a>
             </Button>
-            <FavoriteButton listingId={listing.id} listingSlug={listing.slug} tier={tier} />
+            <FavoriteButton listingId={listing.id} listingSlug={listing.slug} tier="free" />
           </div>
         </CardContent>
       </Card>
 
-      <ReviewsSection
-        listingId={listing.id}
-        listingSlug={listing.slug}
-        tier={tier}
-        initialReviews={reviews}
-      />
+      <ListingReviewsSection listing={listing} />
     </div>
   );
 }

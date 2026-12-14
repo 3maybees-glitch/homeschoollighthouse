@@ -12,6 +12,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Open your Captain's Log for membership, saved homeschool resources, and The Navigator.",
   path: "/account",
+  noIndex: true,
 });
 
 export default async function AccountPage() {
