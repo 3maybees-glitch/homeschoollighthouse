@@ -19,6 +19,8 @@ import type { ListingType } from "@/types/listing";
 
 const validCategories = new Set(listingTypeOptions.map((option) => option.value));
 
+export const revalidate = 3600;
+
 export async function generateStaticParams() {
   return listingTypeOptions.map((option) => ({ category: option.value }));
 }

@@ -1,13 +1,13 @@
 import type { MetadataRoute } from "next";
 import { listingTypeOptions } from "@/lib/directory/filter-config";
 import { getAllBlogSlugs } from "@/lib/blog/catalog";
-import { getAllListingSlugs } from "@/lib/listings/catalog";
+import { getIndexableListingSlugs } from "@/lib/listings/cached-catalog";
 import { getSiteUrl } from "@/lib/site-url";
 
 const siteUrl = getSiteUrl();
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/about", "/browse", "/social", "/lighthouse-library", "/credit-logbook", "/navigator", "/navigator/sample", "/harbors", "/harbor-huddle", "/blog", "/pricing", "/advertise", "/submit", "/ai", "/account"].map((path) => ({
+  const staticRoutes = ["", "/about", "/browse", "/social", "/lighthouse-library", "/credit-logbook", "/navigator", "/navigator/sample", "/harbors", "/harbor-huddle", "/blog", "/pricing", "/advertise", "/submit", "/ai"].map((path) => ({
     url: `${siteUrl}${path}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const listingRoutes = getAllListingSlugs().map((slug) => ({
+  const listingRoutes = getIndexableListingSlugs().map((slug) => ({
     url: `${siteUrl}/listing/${slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,

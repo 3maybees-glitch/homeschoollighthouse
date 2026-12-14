@@ -1,18 +1,62 @@
+"use client";
+
 import Link from "next/link";
-import { getSessionProfile } from "@/lib/auth/session";
-import { createClient } from "@/lib/supabase/server";
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 
-export async function AuthNav() {
-  const profile = await getSessionProfile();
-  const supabase = await createClient();
-  const hasAuth = Boolean(supabase);
+type AuthNavState = {
+  email?: string;
+  hasAuthConfig: boolean;
+  ready: boolean;
+};
 
-  if (profile?.email) {
+export function AuthNav() {
+  const [state, setState] = useState<AuthNavState>({ hasAuthConfig: false, ready: false });
+
+  useEffect(() => {
+    const supabase = createClient();
+    if (!supabase) {
+      setState({ hasAuthConfig: false, ready: true });
+      return;
+    }
+
+    let cancelled = false;
+
+    supabase.auth.getUser().then(({ data: { user } }) => {
+      if (cancelled) return;
+      setState({
+        hasAuthConfig: true,
+        ready: true,
+        email: user?.email ?? undefined,
+      });
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setState({
+        hasAuthConfig: true,
+        ready: true,
+        email: session?.user?.email ?? undefined,
+      });
+    });
+
+    return () => {
+      cancelled = true;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  if (!state.ready) {
+    return <div className="hidden h-9 w-28 md:block" aria-hidden />;
+  }
+
+  if (state.email) {
     return (
       <div className="hidden items-center gap-3 md:flex">
-        <span className="text-sm text-slate-600">{profile.email}</span>
-        {hasAuth ? (
+        <span className="max-w-[12rem] truncate text-sm text-slate-600">{state.email}</span>
+        {state.hasAuthConfig ? (
           <form action="/auth/signout" method="post">
             <Button type="submit" variant="outline" size="sm">
               Sign Out
@@ -23,7 +67,7 @@ export async function AuthNav() {
     );
   }
 
-  if (!hasAuth) return null;
+  if (!state.hasAuthConfig) return null;
 
   return (
     <div className="hidden items-center gap-3 md:flex">

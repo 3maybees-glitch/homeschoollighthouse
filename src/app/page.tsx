@@ -10,6 +10,9 @@ import { TestimonialsSection } from "@/components/home/testimonials-section";
 import { AdvertiseSpotsBand } from "@/components/home/advertise-spots-band";
 import { PricingBand } from "@/components/home/pricing-band";
 import { getHeroDemoData } from "@/lib/home/hero-demo";
+import { buildHomeJsonLd } from "@/lib/seo/site-jsonld";
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = pageMetadata({
   title: "Homeschool Curriculum Directory for Christian Families | Homeschool Lighthouse",
@@ -28,9 +31,14 @@ export const metadata: Metadata = pageMetadata({
 
 export default function HomePage() {
   const demo = getHeroDemoData();
+  const homeJsonLd = buildHomeJsonLd();
 
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
+      />
       <HomeHero demo={demo} />
       <BrightBeaconsSection />
       <NavigatorPromo />
