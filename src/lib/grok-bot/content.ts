@@ -333,6 +333,8 @@ Never:
       "End of term: prepare Credit Logbook notes for completed high school courses.",
       "Start of year: refresh the state-records checklist and remind the parent to verify current rules.",
     ],
+    relatedHref: "/credit-logbook",
+    relatedLabel: "Open the Credit Logbook",
     firstRunSetupQuestions: [
       "What school year and state or region should these records use?",
       "Which children need attendance logs, and which need high school credit notes?",
@@ -414,6 +416,8 @@ Never:
       "Before each week: produce that week's narration questions, activity, and supply list.",
       "After the unit: help the parent list portfolio samples worth keeping.",
     ],
+    relatedHref: "/lighthouse-library",
+    relatedLabel: "Browse the Lighthouse Library",
     firstRunSetupQuestions: [
       "What topic or living book should this unit follow?",
       "Which children and ages will join, and which parts should be shared?",

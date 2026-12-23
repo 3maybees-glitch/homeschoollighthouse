@@ -18,4 +18,6 @@ export type BotSetupRecipe = {
   templateUrl?: string;
   summary: string;
   included: string[];
+  relatedHref?: string;
+  relatedLabel?: string;
 };

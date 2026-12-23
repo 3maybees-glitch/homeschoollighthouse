@@ -25,6 +25,8 @@ import { GrokBotKitPreview } from "@/components/grok-bot/kit-preview";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = pageMetadata({
   title: "Homeschool + Grok Bot",
   description:
@@ -183,11 +185,11 @@ export default async function GrokBotPage() {
           <p className="mt-3 max-w-3xl text-[var(--color-muted-foreground)]">
             Fill in the brackets, paste the prompt into Grok Bot, and review the draft before you
             use it. Two prompts point to existing Lighthouse tools: the{" "}
-            <Link href="/lighthouse-library" className="font-medium text-[var(--color-secondary)] underline-offset-4 hover:underline">
+            <Link href="/lighthouse-library" className="font-medium !text-[var(--color-secondary)] !underline underline-offset-4">
               Lighthouse Library
             </Link>{" "}
             and the{" "}
-            <Link href="/credit-logbook" className="font-medium text-[var(--color-secondary)] underline-offset-4 hover:underline">
+            <Link href="/credit-logbook" className="font-medium !text-[var(--color-secondary)] !underline underline-offset-4">
               Credit Logbook
             </Link>
             .

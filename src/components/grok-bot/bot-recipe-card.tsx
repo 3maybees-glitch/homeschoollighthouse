@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CopyButton } from "@/components/grok-bot/copy-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -65,6 +66,14 @@ export function BotRecipeCard({
                 Import to Grok Bot
               </a>
             </Button>
+          ) : null}
+          {recipe.relatedHref && recipe.relatedLabel ? (
+            <Link
+              href={recipe.relatedHref}
+              className="text-sm font-medium !text-[var(--color-secondary)] !underline underline-offset-4"
+            >
+              {recipe.relatedLabel}
+            </Link>
           ) : null}
         </div>
       </CardContent>

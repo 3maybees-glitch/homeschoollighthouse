@@ -22,7 +22,7 @@ export function PromptCard({ prompt, index }: { prompt: StarterPrompt; index: nu
           {prompt.relatedHref && prompt.relatedLabel ? (
             <Link
               href={prompt.relatedHref}
-              className="text-sm font-medium text-[var(--color-secondary)] underline-offset-4 hover:underline"
+              className="text-sm font-medium !text-[var(--color-secondary)] !underline underline-offset-4"
             >
               {prompt.relatedLabel}
             </Link>
