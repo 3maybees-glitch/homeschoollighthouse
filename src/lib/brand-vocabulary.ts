@@ -86,6 +86,12 @@ export const brand = {
     price: "$47",
     priceNote: "one-time standalone purchase — separate from Annual Pass / Lifetime Lantern",
   },
+  grokBot: {
+    title: "Homeschool + Grok Bot",
+    navLabel: "Grok Bot Guide",
+    subtitle:
+      "A parent-first guide for using Grok Bot behind the scenes for planning, worksheets, reminders, and records while you remain the teacher.",
+  },
   bookshelf: {
     title: "The Lighthouse Library",
     tagline: "300 Living Books to Light the Whole Voyage",

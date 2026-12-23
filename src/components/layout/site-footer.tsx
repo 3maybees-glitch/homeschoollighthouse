@@ -5,6 +5,7 @@ import {
   accountNavItem,
   advertiseNavItem,
   freeNavItems,
+  grokBotNavItem,
   premiumNavItems,
 } from "@/lib/site-nav";
 import { listingTypeOptions } from "@/lib/directory/filter-config";
@@ -14,6 +15,7 @@ import { PlatformIcon } from "@/components/social/platform-icon";
 
 const freeFooterLinks = [
   ...freeNavItems,
+  grokBotNavItem,
   { href: "/about", label: "About", description: "What Homeschool Lighthouse is and who it serves" },
   { href: "/submit", label: brand.submit.title, description: brand.submit.subtitle },
   accountNavItem,

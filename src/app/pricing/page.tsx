@@ -14,11 +14,13 @@ const freeFeatures = [
   "Local Harbors map discovery",
   "View listing details and ratings summary",
   "Lighthouse Library preview: 3 books per shelf",
+  "Grok Bot Guide: starter prompts and Homeschool Planner recipe",
 ];
 
 const premiumFeatures = [
   "The Credit Logbook: high school transcript & credit calculator",
   "The Lighthouse Library: 300-book master reading list",
+  "Grok Bot Homeschool Kit",
   "Open Waters advanced filters",
   "Philosophy, values, religion, and subject filters",
   "Search These Waters location filtering",
