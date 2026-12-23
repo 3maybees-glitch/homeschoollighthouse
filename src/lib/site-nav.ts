@@ -78,6 +78,12 @@ const captainsLog: NavItem = {
   description: "Your account — saved resources & membership",
 };
 
+const grokBotGuide: NavItem = {
+  href: "/grok-bot",
+  label: brand.grokBot.navLabel,
+  description: "Parent-first Grok Bot prompts, routines, and setup recipes",
+};
+
 /** Advertising for homeschool businesses (homepage Bright Beacon spots). */
 export const advertiseNavItem: NavItem = {
   href: "/advertise",
@@ -115,4 +121,7 @@ export const standaloneNavItems: NavItem[] = [navigator];
 export const accountNavItem: NavItem = captainsLog;
 
 /** Extra free links that aren't in the primary top bar (for the More menu). */
-export const moreFreeNavItems: NavItem[] = [brightBeacons];
+export const moreFreeNavItems: NavItem[] = [brightBeacons, grokBotGuide];
+
+/** Free Grok Bot hub linked from More, mobile nav, and the footer. */
+export const grokBotNavItem: NavItem = grokBotGuide;

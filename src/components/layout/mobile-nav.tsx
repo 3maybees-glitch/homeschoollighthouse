@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Menu, Sparkles, X } from "lucide-react";
 import { brand } from "@/lib/brand-vocabulary";
-import { accountNavItem, advertiseNavItem, freeNavItems, premiumNavItems, type NavItem } from "@/lib/site-nav";
+import { accountNavItem, advertiseNavItem, freeNavItems, grokBotNavItem, premiumNavItems, type NavItem } from "@/lib/site-nav";
 import { Button } from "@/components/ui/button";
 
 export function MobileNav() {
@@ -60,6 +60,7 @@ export function MobileNav() {
             </p>
             <div className="mt-1 flex flex-col gap-0.5">
               {freeNavItems.map(renderItem)}
+              {renderItem(grokBotNavItem)}
             </div>
 
             <p className="mt-3 px-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-muted-foreground)]">
